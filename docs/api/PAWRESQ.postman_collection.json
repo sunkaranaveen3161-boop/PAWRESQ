@@ -1,0 +1,2670 @@
+{
+  "info": {
+    "name": "PAWRESQ API",
+    "description": "Run 'Auth / Login' first: it stores the access token used by every other request. Set baseUrl to your backend (default http://127.0.0.1:8000). Path variables default to 1.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "refreshToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Public-user registration. Rescuers register via /rescuers/register (milestone 4).",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ravi Kumar\",\n  \"email\": \"walkthrough-user@example.com\",\n  \"phone\": \"+919876543210\",\n  \"password\": \"Walkthrough123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 300) {",
+                  "  const body = pm.response.json();",
+                  "  pm.collectionVariables.set('token', body.access_token);",
+                  "  pm.collectionVariables.set('refreshToken', body.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "After LOGIN_MAX_FAILED_ATTEMPTS (10) wrong passwords for one email from one address within\nLOGIN_LOCKOUT_MINUTES (15), further attempts get 429 `too_many_attempts` until the window passes.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"walkthrough-user@example.com\",\n  \"password\": \"Walkthrough123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 300) {",
+                  "  const body = pm.response.json();",
+                  "  pm.collectionVariables.set('token', body.access_token);",
+                  "  pm.collectionVariables.set('refreshToken', body.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Refresh",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/refresh",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "refresh"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Refresh",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1OSIsInJvbGUiOiJVU0VSIiwidmVyIjowLCJ0eXBlIjoicmVmcmVzaCIsImlhdCI6MTc5Nzg2NTI3MywiZXhwIjoxNzk4NDcwMDczLCJqdGkiOiJkMmVmMjgwM2UzM2E0Yjc2YjQ4ZGM0YjdkMTMwYWU5ZiJ9.xuC0TUqc3n0IrXxigDO1FMhS3ZERMut36zgFKLirOko\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 300) {",
+                  "  const body = pm.response.json();",
+                  "  pm.collectionVariables.set('token', body.access_token);",
+                  "  pm.collectionVariables.set('refreshToken', body.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "me"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Me"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "logout"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Revokes every token issued to this user (all devices)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get Me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "me"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Get Me"
+          }
+        },
+        {
+          "name": "Update Me",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "me"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Update Me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ravi Kumar\",\n  \"phone\": \"+919876500000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Change My Password",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/me/password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "me",
+                "password"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Changes the password and logs out all sessions; the client must log in again.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"Walkthrough123\",\n  \"new_password\": \"Walkthrough123x\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin: Users",
+      "item": [
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "users"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "RESCUER",
+                  "disabled": false
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List Users"
+          }
+        },
+        {
+          "name": "Set User Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/users/:user_id/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "users",
+                ":user_id",
+                "status"
+              ],
+              "variable": [
+                {
+                  "key": "user_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Set User Status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account_status\": \"INACTIVE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Admin Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "stats"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Dashboard counts. Personal animal records are not included (they are private)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Uploads",
+      "item": [
+        {
+          "name": "Presign Upload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/uploads/presign",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "uploads",
+                "presign"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Step 1: get a short-lived link. Then PUT the raw file bytes to `upload_url` with the\nreturned `headers`, and call /uploads/confirm.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"purpose\": \"EMERGENCY_IMAGE\",\n  \"filename\": \"injured_dog.png\",\n  \"content_type\": \"image/png\",\n  \"file_size\": 1410869\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Confirm Upload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/uploads/confirm",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "uploads",
+                "confirm"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Step 3: the backend checks the stored file's real size and type. Safe to retry.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"upload_id\": 65\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Download Url",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/uploads/:upload_id/download-url",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "uploads",
+                ":upload_id",
+                "download-url"
+              ],
+              "variable": [
+                {
+                  "key": "upload_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Download Url"
+          }
+        },
+        {
+          "name": "Delete Upload",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/uploads/:upload_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "uploads",
+                ":upload_id"
+              ],
+              "variable": [
+                {
+                  "key": "upload_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Delete Upload"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Emergency reports",
+      "item": [
+        {
+          "name": "Create Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/emergency-reports",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "emergency-reports"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Report an animal emergency. Upload the photos first (`/uploads`, purpose\nEMERGENCY_IMAGE) and pass their ids. The AI photo description (if enabled) is written in\nthe background: re-fetch the report to see it.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"animal_type\": \"DOG\",\n  \"emergency_type\": \"INJURED\",\n  \"description\": \"Brown dog limping near the bus stop, bleeding from the front leg\",\n  \"latitude\": 17.4401,\n  \"longitude\": 78.3489,\n  \"address\": \"Gachibowli bus stop, near the flyover\",\n  \"contact_phone\": \"+919876500000\",\n  \"image_upload_ids\": [\n    65\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "My Reports",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/emergency-reports/my",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "emergency-reports",
+                "my"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "My Reports"
+          }
+        },
+        {
+          "name": "Get Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/emergency-reports/:report_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "emergency-reports",
+                ":report_id"
+              ],
+              "variable": [
+                {
+                  "key": "report_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Visible to the reporter, the assigned rescuer and admins."
+          }
+        },
+        {
+          "name": "Update Report",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/emergency-reports/:report_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "emergency-reports",
+                ":report_id"
+              ],
+              "variable": [
+                {
+                  "key": "report_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Reporter only, and only before a rescuer has taken the case.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Brown dog limping, bleeding from the front left leg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Close Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/emergency-reports/:report_id/close",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "emergency-reports",
+                ":report_id",
+                "close"
+              ],
+              "variable": [
+                {
+                  "key": "report_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Admin: close any open case (a note is required unless it is RESCUED or\nUNABLE_TO_RESCUE). Reporter: withdraw the report before a rescuer has taken it.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"Rescued and treated\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin: Emergencies",
+      "item": [
+        {
+          "name": "Admin List Reports",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/emergency-reports",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "emergency-reports"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "UNDER_REVIEW",
+                  "disabled": false
+                },
+                {
+                  "key": "animal_type",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "emergency_type",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Admin List Reports"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "List Notifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "unread_only",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "5",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "List Notifications"
+          }
+        },
+        {
+          "name": "Unread Count",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/unread-count",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                "unread-count"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Cheap call for apps to poll (e.g. every 15-30 s while open)."
+          }
+        },
+        {
+          "name": "Mark All Read",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/read-all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                "read-all"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Mark All Read"
+          }
+        },
+        {
+          "name": "Mark Read",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/:notification_id/read",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                ":notification_id",
+                "read"
+              ],
+              "variable": [
+                {
+                  "key": "notification_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Mark Read"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rescuers",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rescuers/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rescuers",
+                "register"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Public. Creates a RESCUER account (approval PENDING) and logs it in. The rescuer gets\nrequests only after an admin approves them and they set themselves AVAILABLE.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Arjun Rescue\",\n  \"email\": \"walkthrough-rescuer1@example.com\",\n  \"phone\": \"+919111122222\",\n  \"password\": \"Walkthrough123\",\n  \"experience\": \"3 years with a street-dog rescue group\",\n  \"supported_animal_types\": [\n    \"DOG\",\n    \"CAT\"\n  ],\n  \"address\": \"Gachibowli, Hyderabad\",\n  \"latitude\": 17.445,\n  \"longitude\": 78.35\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rescuers/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rescuers",
+                "profile"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Get Profile"
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rescuers/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rescuers",
+                "profile"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Update Profile",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"experience\": \"3 years; trained in safe handling\",\n  \"address\": \"Gachibowli\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Set Availability",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rescuers/availability",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rescuers",
+                "availability"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Only approved rescuers can go AVAILABLE. Also send a location update.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"availability_status\": \"AVAILABLE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update Location",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rescuers/location",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rescuers",
+                "location"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Call when going available and every few minutes while available. Locations older than\nLOCATION_STALE_MINUTES are not used for nearby requests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"latitude\": 17.445,\n  \"longitude\": 78.35\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "My Assignments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rescuers/assignments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rescuers",
+                "assignments"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "NOTIFIED",
+                  "disabled": false
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "My Assignments"
+          }
+        },
+        {
+          "name": "Accept",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rescuers/assignments/:assignment_id/accept",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rescuers",
+                "assignments",
+                ":assignment_id",
+                "accept"
+              ],
+              "variable": [
+                {
+                  "key": "assignment_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Accept a nearby request (the first rescuer to accept gets the case; others get 409\n`case_already_taken`) or confirm an admin assignment."
+          }
+        },
+        {
+          "name": "Reject",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rescuers/assignments/:assignment_id/reject",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rescuers",
+                "assignments",
+                ":assignment_id",
+                "reject"
+              ],
+              "variable": [
+                {
+                  "key": "assignment_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Reject",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Too far from my current location\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cancel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rescuers/assignments/:assignment_id/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rescuers",
+                "assignments",
+                ":assignment_id",
+                "cancel"
+              ],
+              "variable": [
+                {
+                  "key": "assignment_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Withdraw from a case you accepted; it goes back to other nearby rescuers.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Vehicle broke down\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rescuers/emergencies/:report_id/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rescuers",
+                "emergencies",
+                ":report_id",
+                "status"
+              ],
+              "variable": [
+                {
+                  "key": "report_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "ACCEPTED \u2192 ON_THE_WAY \u2192 RESCUED, or UNABLE_TO_RESCUE (with a note). Only the rescuer\nwho has the case.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ON_THE_WAY\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin: Rescue coordination",
+      "item": [
+        {
+          "name": "List Rescuers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/rescuers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "rescuers"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "approval_status",
+                  "value": "PENDING",
+                  "disabled": false
+                },
+                {
+                  "key": "availability_status",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List Rescuers"
+          }
+        },
+        {
+          "name": "Set Approval",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/rescuers/:user_id/approval",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "rescuers",
+                ":user_id",
+                "approval"
+              ],
+              "variable": [
+                {
+                  "key": "user_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Set Approval",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approval_status\": \"APPROVED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Available Rescuers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/available-rescuers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "available-rescuers"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "emergency_id",
+                  "value": "46",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Approved, active rescuers for this case with distance, availability and whether they\nare busy. `eligible` ones would get an automatic nearby request."
+          }
+        },
+        {
+          "name": "Assign",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/emergency-reports/:report_id/assign",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "emergency-reports",
+                ":report_id",
+                "assign"
+              ],
+              "variable": [
+                {
+                  "key": "report_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "For a case without a rescuer (AWAITING_RESCUER or UNDER_REVIEW). The case becomes\nASSIGNED and the rescuer confirms or declines it.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rescuer_id\": 61,\n  \"note\": \"Closest rescuer, please take this\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reassign",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/emergency-reports/:report_id/reassign",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "emergency-reports",
+                ":report_id",
+                "reassign"
+              ],
+              "variable": [
+                {
+                  "key": "report_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Move a case that has a rescuer (ASSIGNED, ACCEPTED, ON_THE_WAY) to another rescuer.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rescuer_id\": 62\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Notify Rescuers",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/emergency-reports/:report_id/notify-rescuers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "emergency-reports",
+                ":report_id",
+                "notify-rescuers"
+              ],
+              "variable": [
+                {
+                  "key": "report_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Send the request again to eligible rescuers who haven't got it yet, optionally with a\nlarger radius. Moves an UNDER_REVIEW case back to AWAITING_RESCUER.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"radius_km\": 15\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Assignment History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/emergency-reports/:report_id/assignment-history",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "emergency-reports",
+                ":report_id",
+                "assignment-history"
+              ],
+              "variable": [
+                {
+                  "key": "report_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Assignment History"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lost & Found",
+      "item": [
+        {
+          "name": "Create Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lost-found",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lost-found"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Post a LOST or FOUND animal. Upload photos first (`/uploads`, purpose LOST_FOUND_IMAGE).\nPhoto matching (dogs and cats) runs in the background; possible matches arrive as\nnotifications and under `/lost-found/{id}/potential-matches`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"report_type\": \"LOST\",\n  \"animal_type\": \"DOG\",\n  \"animal_name\": \"Bruno\",\n  \"breed\": \"Indie\",\n  \"colour\": \"Brown\",\n  \"identifying_marks\": \"White patch on chest, red collar\",\n  \"description\": \"Ran away during fireworks\",\n  \"latitude\": 17.4401,\n  \"longitude\": 78.3489,\n  \"location_description\": \"Gachibowli stadium road\",\n  \"incident_date\": \"2026-12-21\",\n  \"contact_details\": \"+919876500000\",\n  \"image_upload_ids\": [\n    69\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Search Reports",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lost-found",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lost-found"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "report_type",
+                  "value": "FOUND",
+                  "disabled": false
+                },
+                {
+                  "key": "animal_type",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "breed",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "colour",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "lat",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "lng",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "radius_km",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Browse posts (newest first), or nearest first when `lat` and `lng` are given."
+          }
+        },
+        {
+          "name": "My Reports",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lost-found/my",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lost-found",
+                "my"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "My Reports"
+          }
+        },
+        {
+          "name": "Get Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lost-found/:report_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lost-found",
+                ":report_id"
+              ],
+              "variable": [
+                {
+                  "key": "report_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Get Report"
+          }
+        },
+        {
+          "name": "Update Report",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lost-found/:report_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lost-found",
+                ":report_id"
+              ],
+              "variable": [
+                {
+                  "key": "report_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Update Report",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifying_marks\": \"White chest patch\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Resolve Report",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lost-found/:report_id/resolve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lost-found",
+                ":report_id",
+                "resolve"
+              ],
+              "variable": [
+                {
+                  "key": "report_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "REUNITED (optionally with the confirmed `match_id`: both reports close) or RESOLVED.\nClosed reports are removed from photo matching.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"REUNITED\",\n  \"match_id\": 7\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Potential Matches",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lost-found/:report_id/potential-matches",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lost-found",
+                ":report_id",
+                "potential-matches"
+              ],
+              "variable": [
+                {
+                  "key": "report_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Owner or admin. Best first. Scores are hints, not proof."
+          }
+        },
+        {
+          "name": "Refresh Matches",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lost-found/:report_id/refresh-matches",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lost-found",
+                ":report_id",
+                "refresh-matches"
+              ],
+              "variable": [
+                {
+                  "key": "report_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Run photo matching again (e.g. after it FAILED). Owner or admin."
+          }
+        },
+        {
+          "name": "Dismiss Match",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lost-found/matches/:match_id/dismiss",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lost-found",
+                "matches",
+                ":match_id",
+                "dismiss"
+              ],
+              "variable": [
+                {
+                  "key": "match_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "'Not a match': hides it from both people and it won't be suggested again."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Animal profiles & health records",
+      "item": [
+        {
+          "name": "Create Animal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/animals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "animals"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Upload the profile photo first (`/uploads`, purpose ANIMAL_PHOTO), then pass its id.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"animal_name\": \"Bruno\",\n  \"animal_type\": \"DOG\",\n  \"breed\": \"Indie\",\n  \"gender\": \"MALE\",\n  \"date_of_birth\": \"2023-04-10\",\n  \"colour\": \"Brown\",\n  \"identifying_marks\": \"White chest patch\",\n  \"general_notes\": \"Allergic to chicken\",\n  \"profile_photo_upload_id\": 72\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List Animals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/animals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "animals"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "animal_type",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Your animals, by name, each with its next open reminder."
+          }
+        },
+        {
+          "name": "Get Animal",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/animals/:animal_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "animals",
+                ":animal_id"
+              ],
+              "variable": [
+                {
+                  "key": "animal_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Get Animal"
+          }
+        },
+        {
+          "name": "Update Animal",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/animals/:animal_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "animals",
+                ":animal_id"
+              ],
+              "variable": [
+                {
+                  "key": "animal_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Update Animal",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"general_notes\": \"Allergic to chicken; shy\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Animal",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/animals/:animal_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "animals",
+                ":animal_id"
+              ],
+              "variable": [
+                {
+                  "key": "animal_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Deletes the profile with its health records, reminders, photos and documents."
+          }
+        },
+        {
+          "name": "Attach Files",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/animals/:animal_id/files",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "animals",
+                ":animal_id",
+                "files"
+              ],
+              "variable": [
+                {
+                  "key": "animal_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Add confirmed ANIMAL_PHOTO / ANIMAL_DOCUMENT uploads (e.g. a vaccination certificate) to the\nanimal, optionally linked to one health record. Sending a file already on this animal moves it\nto the given record (or unlinks it with no record). Delete a file with `DELETE /uploads/{id}`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"upload_ids\": [\n    73\n  ],\n  \"health_record_id\": 14\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List Files",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/animals/:animal_id/files",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "animals",
+                ":animal_id",
+                "files"
+              ],
+              "variable": [
+                {
+                  "key": "animal_id",
+                  "value": "1"
+                }
+              ],
+              "query": [
+                {
+                  "key": "purpose",
+                  "value": "ANIMAL_DOCUMENT",
+                  "disabled": false
+                },
+                {
+                  "key": "health_record_id",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Newest first. `purpose=ANIMAL_PHOTO` for the gallery, `ANIMAL_DOCUMENT` for documents."
+          }
+        },
+        {
+          "name": "Create Record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/animals/:animal_id/health-records",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "animals",
+                ":animal_id",
+                "health-records"
+              ],
+              "variable": [
+                {
+                  "key": "animal_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Vaccination, deworming, illness, treatment, medication, vet visit, check-up or other.\nWith `next_reminder_date` (today or later) a reminder is created automatically.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"record_type\": \"VACCINATION\",\n  \"title\": \"Rabies vaccine\",\n  \"description\": \"Dr. Rao, City Pet Clinic\",\n  \"record_date\": \"2026-12-21\",\n  \"next_reminder_date\": \"2027-12-21\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List Records",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/animals/:animal_id/health-records",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "animals",
+                ":animal_id",
+                "health-records"
+              ],
+              "variable": [
+                {
+                  "key": "animal_id",
+                  "value": "1"
+                }
+              ],
+              "query": [
+                {
+                  "key": "record_type",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Health history, newest first."
+          }
+        },
+        {
+          "name": "Get Record",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/health-records/:record_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "health-records",
+                ":record_id"
+              ],
+              "variable": [
+                {
+                  "key": "record_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Get Record"
+          }
+        },
+        {
+          "name": "Update Record",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/health-records/:record_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "health-records",
+                ":record_id"
+              ],
+              "variable": [
+                {
+                  "key": "record_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Update Record",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Dr. Rao, City Pet Clinic. Batch no. on certificate.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Record",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/health-records/:record_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "health-records",
+                ":record_id"
+              ],
+              "variable": [
+                {
+                  "key": "record_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Its documents stay on the animal's profile; its reminder is removed."
+          }
+        },
+        {
+          "name": "Create Reminder",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/animals/:animal_id/reminders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "animals",
+                ":animal_id",
+                "reminders"
+              ],
+              "variable": [
+                {
+                  "key": "animal_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "An in-app notification is sent at 9 am (local) `remind_days_before` days before `due_date`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reminder_type\": \"DEWORMING\",\n  \"title\": \"Deworming due\",\n  \"notes\": \"Ask the vet\",\n  \"due_date\": \"2027-01-04\",\n  \"remind_days_before\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List Reminders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/animals/:animal_id/reminders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "animals",
+                ":animal_id",
+                "reminders"
+              ],
+              "variable": [
+                {
+                  "key": "animal_id",
+                  "value": "1"
+                }
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List Reminders"
+          }
+        },
+        {
+          "name": "Upcoming Reminders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reminders/upcoming",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reminders",
+                "upcoming"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "30",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Open reminders for all your animals due in the next `days` days, overdue ones first."
+          }
+        },
+        {
+          "name": "Update Reminder",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reminders/:reminder_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reminders",
+                ":reminder_id"
+              ],
+              "variable": [
+                {
+                  "key": "reminder_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Changing the date or `remind_days_before` schedules the notification again.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"due_date\": \"2027-01-11\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Reminder",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reminders/:reminder_id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reminders",
+                ":reminder_id"
+              ],
+              "variable": [
+                {
+                  "key": "reminder_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Delete Reminder"
+          }
+        },
+        {
+          "name": "Mark Done",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reminders/:reminder_id/done",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reminders",
+                ":reminder_id",
+                "done"
+              ],
+              "variable": [
+                {
+                  "key": "reminder_id",
+                  "value": "1"
+                }
+              ],
+              "query": []
+            },
+            "description": "Mark Done"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Animal-care assistant",
+      "item": [
+        {
+          "name": "Chat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/assistant/chat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "assistant",
+                "chat"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Ask a general animal-care question. The answer cites knowledge-base passages as [1], [2]...\nwhich match `sources[].ref`. Show `safety_notes` prominently, and when `urgent` is true offer\na button to report an emergency. Not veterinary advice: no diagnosis, medicines or doses.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"What should I do if I find a baby bird?\",\n  \"animal_type\": \"bird\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Sources",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/assistant/sources",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "assistant",
+                "sources"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Documents in the knowledge base (for an 'About the assistant' screen)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Health",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

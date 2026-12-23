@@ -1,0 +1,77 @@
+# ---------------------------------------------------------------- Secrets (never commit)
+.env
+*.env
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+firebase-service-account*.json
+service-account*.json
+
+# ---------------------------------------------------------------- Python (backend)
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# ---------------------------------------------------------------- Runtime data (rebuilt locally)
+# ChromaDB vector index: rebuild with scripts.ingest_knowledge_base / scripts.reindex_lost_found
+backend/chroma_data/
+chroma_data/
+# Files uploaded while developing with STORAGE_BACKEND=local
+backend/local_uploads/
+local_uploads/
+# Hugging Face / model caches
+.cache/
+*.sqlite3
+*.db
+
+# ---------------------------------------------------------------- Node (web, presentation tooling)
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------------------------------------------------------------- Flutter / Dart (mobile app, when added)
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+mobile/android/local.properties
+mobile/ios/Flutter/Generated.xcconfig
+**/android/app/google-services.json
+**/ios/Runner/GoogleService-Info.plist
+
+# ---------------------------------------------------------------- Logs, editors, OS
+logs/
+*.log
+.vscode/
+.idea/
+*.swp
+*.sw?
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
+
+# ---------------------------------------------------------------- Kept local only (not for the repo)
+/PAWRESQ – MASTER PROJECT CONTEXT & DEVELOPMENT SPECIFICATION.pdf
+/docs/presentation/PAWRESQ_Project_Review.pptx
+/docs/Backend end to end explanation.md

@@ -1,0 +1,40 @@
+# --- Web / API ---
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+email-validator>=2.1
+
+# --- Config / validation ---
+pydantic>=2.7,<3.0
+pydantic-settings>=2.3
+
+# --- Database ---
+SQLAlchemy>=2.0.30,<2.1
+alembic>=1.13
+PyMySQL>=1.1
+cryptography>=42      # needed by PyMySQL for MySQL 8 default auth (caching_sha2_password)
+
+# --- Security ---
+bcrypt>=4.1
+PyJWT>=2.8
+
+# --- File storage (S3) ---
+boto3>=1.34
+
+# --- Lost & Found photo matching (M5) ---
+# CPU-only torch is much smaller; install it first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.3
+transformers>=4.44        # 4.x and 5.x both work
+chromadb>=0.5
+Pillow>=10.4
+
+# --- Animal-care assistant (M7) ---
+sentence-transformers>=3.0   # all-MiniLM-L6-v2 text embeddings
+pypdf>=4.2                   # PDF documents in knowledge_base/
+
+# --- Testing ---
+pytest>=8.0
+httpx>=0.27
+moto[s3]>=5.0         # fake S3 for tests
+

@@ -1,0 +1,144 @@
+{
+  "AIDescriptionStatus": [
+    "PENDING",
+    "DONE",
+    "UNCLEAR",
+    "FAILED",
+    "DISABLED"
+  ],
+  "AccountStatus": [
+    "ACTIVE",
+    "INACTIVE"
+  ],
+  "AnimalType": [
+    "DOG",
+    "CAT",
+    "COW",
+    "BIRD",
+    "GOAT",
+    "SHEEP",
+    "OTHER"
+  ],
+  "ApprovalStatus": [
+    "PENDING",
+    "APPROVED",
+    "REJECTED"
+  ],
+  "AssignmentStatus": [
+    "PENDING",
+    "NOTIFIED",
+    "ACCEPTED",
+    "REJECTED",
+    "EXPIRED",
+    "CANCELLED",
+    "COMPLETED"
+  ],
+  "AvailabilityStatus": [
+    "AVAILABLE",
+    "UNAVAILABLE"
+  ],
+  "DocumentType": [
+    "VACCINATION_CERTIFICATE",
+    "PRESCRIPTION",
+    "MEDICAL_REPORT",
+    "VET_VISIT_DOCUMENT",
+    "OTHER"
+  ],
+  "EmergencyStatus": [
+    "SUBMITTED",
+    "AWAITING_RESCUER",
+    "UNDER_REVIEW",
+    "ASSIGNED",
+    "ACCEPTED",
+    "ON_THE_WAY",
+    "RESCUED",
+    "UNABLE_TO_RESCUE",
+    "CLOSED"
+  ],
+  "EmergencyType": [
+    "INJURED",
+    "ACCIDENT",
+    "SICK",
+    "TRAPPED",
+    "ABANDONED",
+    "IN_DANGER",
+    "OTHER"
+  ],
+  "Gender": [
+    "MALE",
+    "FEMALE",
+    "UNKNOWN"
+  ],
+  "HealthRecordType": [
+    "VACCINATION",
+    "DEWORMING",
+    "ILLNESS",
+    "TREATMENT",
+    "MEDICATION",
+    "VETERINARY_VISIT",
+    "CHECKUP",
+    "OTHER"
+  ],
+  "LostFoundStatus": [
+    "ACTIVE",
+    "REUNITED",
+    "RESOLVED"
+  ],
+  "LostFoundType": [
+    "LOST",
+    "FOUND"
+  ],
+  "MatchingStatus": [
+    "PENDING",
+    "DONE",
+    "FAILED",
+    "NOT_SUPPORTED",
+    "DISABLED"
+  ],
+  "NotificationType": [
+    "EMERGENCY_SUBMITTED",
+    "NEW_EMERGENCY",
+    "EMERGENCY_UPDATED",
+    "EMERGENCY_STATUS_CHANGED",
+    "EMERGENCY_CLOSED",
+    "RESCUE_REQUEST",
+    "REQUEST_CLOSED",
+    "EMERGENCY_ACCEPTED",
+    "EMERGENCY_UNDER_REVIEW",
+    "RESCUE_ASSIGNED",
+    "ASSIGNMENT_CANCELLED",
+    "RESCUER_APPLICATION",
+    "RESCUER_APPROVAL",
+    "LOST_FOUND_MATCH",
+    "LOST_FOUND_REUNITED",
+    "HEALTH_REMINDER"
+  ],
+  "ReminderStatus": [
+    "SCHEDULED",
+    "SENT",
+    "DONE"
+  ],
+  "ReminderType": [
+    "VACCINATION",
+    "DEWORMING",
+    "CHECKUP",
+    "FOLLOW_UP",
+    "CUSTOM"
+  ],
+  "UploadPurpose": [
+    "EMERGENCY_IMAGE",
+    "LOST_FOUND_IMAGE",
+    "RESCUE_COMPLETION_IMAGE",
+    "ANIMAL_PHOTO",
+    "ANIMAL_DOCUMENT"
+  ],
+  "UploadStatus": [
+    "PENDING",
+    "CONFIRMED"
+  ],
+  "UserRole": [
+    "USER",
+    "RESCUER",
+    "ADMIN"
+  ]
+}
